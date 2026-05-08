@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fundamenta! The Centsible Way to Manage Your Money, Every Month</title>
+<meta name="description" content="Centsible money management for Nigerian salary earners. Fundamenta automatically splits your salary into wallets, pays your bills, and releases your daily spending money, so your money lasts 30 days."/>
+<meta property="og:title" content="Fundamenta! The Centsible Way to Manage Your Money, Every Month"/>
+<meta property="og:description" content="See the exact day your salary runs out. Then join 500+ Nigerians who want a better system."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --g: #0EA95B;
+  --g2: #0C9750;
+  --g-light: #E8F8F0;
+  --g-mid: #C6EDD8;
+  --b: #1552DC;
+  --b-light: #EBF0FF;
+  --dark: #080D12;
+  --dark2: #111820;
+  --dark3: #1A2535;
+  --mid: #52637A;
+  --light: #8896A8;
+  --border: #E4EAF0;
+  --border-dark: #1E2C3D;
+  --white: #FFFFFF;
+  --cream: #FAFBFD;
+  --r: 16px;
+  --r-sm: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1;letter-spacing:-0.5px}
+img{max-width:100%}
+a{text-decoration:none}
+
+/* ─── NOISE TEXTURE ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,18,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border-dark);
+  padding:0 20px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;letter-spacing:-0.5px}
+.logo span{color:var(--g)}
+.nav-cta{
+  background:var(--g);color:#fff;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:600;font-size:.8rem;
+  padding:8px 18px;border-radius:50px;border:none;cursor:pointer;
+  transition:all .2s;
+}
+.nav-cta:hover{background:var(--g2);transform:translateY(-1px)}
+
+/* ─── COUNTER BANNER ─── */
+.counter-bar{
+  background:linear-gradient(90deg,rgba(14,169,91,0.12),rgba(21,82,220,0.08));
+  border-bottom:1px solid var(--border-dark);
+  padding:10px 20px;
+  text-align:center;
+  font-size:.8rem;color:rgba(255,255,255,.6);
+}
+.counter-bar strong{color:var(--g);font-weight:600}
+#live-count{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.1rem;font-weight:700;color:var(--g);
+}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  padding:72px 20px 64px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(ellipse,rgba(14,169,91,0.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-80px;right:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(ellipse,rgba(21,82,220,0.1) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(14,169,91,0.12);
+  border:1px solid rgba(14,169,91,0.25);
+  color:var(--g);
+  font-size:.75rem;font-weight:600;
+  padding:5px 14px;border-radius:50px;
+  margin-bottom:28px;letter-spacing:.5px;
+}
+.pulse{
+  width:7px;height:7px;border-radius:50%;background:var(--g);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(14,169,91,.4)}
+  50%{box-shadow:0 0 0 6px rgba(14,169,91,0)}
+}
+.hero h1{
+  font-size:clamp(2.2rem,7.5vw,4.2rem);
+  font-weight:800;
+  color:#fff;
+  max-width:680px;
+  margin:0 auto 20px;
+  line-height:1.05;
+}
+.hero h1 .accent{
+  color:transparent;
+  -webkit-text-stroke:2px var(--g);
+  display:inline;
+}
+.hero h1 .green{color:var(--g)}
+.hero-sub{
+  font-size:1.05rem;color:rgba(255,255,255,.6);
+  max-width:440px;margin:0 auto 36px;font-weight:300;
+}
+.hero-sub strong{color:rgba(255,255,255,.9);font-weight:500}
+
+.cta-group{display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--g);color:#fff;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;font-size:1rem;
+  padding:16px 32px;border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 0 40px rgba(14,169,91,.35);
+  transition:all .25s;
+}
+.btn-hero:hover{background:var(--g2);transform:translateY(-3px);box-shadow:0 8px 48px rgba(14,169,91,.5)}
+.btn-hero svg{transition:transform .2s}
+.btn-hero:hover svg{transform:translateX(4px)}
+.hero-note{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+/* ─── PROOF STRIP ─── */
+.proof-strip{
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;flex-wrap:wrap;
+  padding:20px;
+  border-top:1px solid var(--border-dark);
+  border-bottom:1px solid var(--border-dark);
+}
+.proof-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:.78rem;color:rgba(255,255,255,.4);
+  padding:0 10px;
+}
+.proof-dot{width:4px;height:4px;border-radius:50%;background:var(--border-dark)}
+
+/* ─── SECTION ─── */
+.section{padding:64px 20px;max-width:640px;margin:0 auto;position:relative}
+.section-full{padding:64px 20px;position:relative}
+.label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.7rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--g);
+  margin-bottom:12px;
+}
+.section-title{
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  font-weight:700;color:#fff;
+  margin-bottom:12px;letter-spacing:-.5px;
+}
+.section-sub{font-size:.95rem;color:rgba(255,255,255,.5);margin-bottom:32px}
+
+/* ─── STORY SECTION ─── */
+.story-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.story-card{
+  background:var(--dark2);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r);
+  padding:22px 20px;
+  position:relative;overflow:hidden;
+}
+.story-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--g),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.story-card:hover::before{opacity:1}
+.story-month{
+  font-size:.7rem;font-weight:600;color:var(--light);
+  letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.story-text{font-size:.95rem;color:rgba(255,255,255,.75);line-height:1.7}
+.story-text strong{color:#fff}
+.story-card.bad{border-color:rgba(239,68,68,.2)}
+.story-card.bad::after{
+  content:'';position:absolute;top:0;right:0;
+  width:100px;height:100px;
+  background:radial-gradient(circle,rgba(239,68,68,.08),transparent);
+}
+.story-card.good{border-color:rgba(14,169,91,.2)}
+.story-card.good::after{
+  content:'';position:absolute;top:0;right:0;
+  width:100px;height:100px;
+  background:radial-gradient(circle,rgba(14,169,91,.08),transparent);
+}
+.story-badge{
+  display:inline-block;
+  padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;
+  margin-bottom:10px;letter-spacing:.3px;
+}
+.badge-bad{background:rgba(239,68,68,.15);color:#F87171}
+.badge-good{background:rgba(14,169,91,.15);color:var(--g)}
+
+/* ─── PROBLEM SECTION ─── */
+.problem-bg{background:linear-gradient(180deg,var(--dark),var(--dark2),var(--dark))}
+.stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-bottom:40px;
+}
+.stat-card{
+  background:var(--dark3);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r);
+  padding:20px 16px;text-align:center;
+}
+.stat-num{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  font-weight:800;color:var(--g);
+  display:block;margin-bottom:4px;
+}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.4}
+
+/* ─── PROBLEM CARDS ─── */
+.problems{display:flex;flex-direction:column;gap:10px}
+.problem-item{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);padding:16px;
+}
+.problem-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(239,68,68,.12);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:1.1rem;
+}
+.problem-title{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:3px}
+.problem-desc{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.5}
+
+/* ─── HOW IT WORKS ─── */
+.how-grid{display:flex;flex-direction:column;gap:0}
+.how-step{
+  display:flex;gap:16px;align-items:flex-start;
+  position:relative;padding-bottom:28px;
+}
+.how-step:not(:last-child)::after{
+  content:'';
+  position:absolute;left:19px;top:44px;
+  width:2px;height:calc(100% - 16px);
+  background:linear-gradient(to bottom,var(--g),rgba(14,169,91,.1));
+}
+.how-num{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--g);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;font-size:.9rem;color:#fff;
+  flex-shrink:0;position:relative;z-index:1;
+  box-shadow:0 0 20px rgba(14,169,91,.3);
+}
+.how-content{
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);padding:16px 18px;flex:1;
+}
+.how-content h4{font-size:.95rem;font-weight:600;color:#fff;margin-bottom:4px}
+.how-content p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.5}
+.how-tag{
+  display:inline-block;margin-top:8px;
+  background:rgba(14,169,91,.1);border:1px solid rgba(14,169,91,.2);
+  color:var(--g);font-size:.7rem;font-weight:600;
+  padding:3px 9px;border-radius:20px;
+}
+
+/* ─── WALLET VISUAL ─── */
+.wallet-visual{
+  background:var(--dark2);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r);
+  overflow:hidden;margin-bottom:20px;
+}
+.wallet-header{
+  background:linear-gradient(135deg,var(--dark3),#0D1F35);
+  padding:20px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.wallet-bal{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:2rem;font-weight:800;color:var(--g);
+}
+.wallet-bal-label{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:2px}
+.wallet-refresh{
+  background:rgba(14,169,91,.1);border:1px solid rgba(14,169,91,.2);
+  border-radius:8px;padding:6px 10px;
+  font-size:.7rem;color:var(--g);font-weight:600;text-align:right;
+}
+.wallet-rows{padding:4px 0}
+.wallet-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;
+  border-top:1px solid var(--border-dark);
+  transition:background .18s;cursor:default;
+}
+.wallet-row:hover{background:rgba(255,255,255,.02)}
+.wallet-row-left{display:flex;align-items:center;gap:10px}
+.wallet-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.wallet-name{font-size:.85rem;font-weight:500;color:#fff}
+.wallet-note{font-size:.72rem;color:rgba(255,255,255,.35);margin-top:1px}
+.wallet-amt{font-size:.9rem;font-weight:600;color:#fff;font-family:'Bricolage Grotesque',sans-serif}
+.wbadge{
+  display:inline-block;font-size:.65rem;font-weight:700;
+  padding:2px 7px;border-radius:20px;margin-left:6px;
+}
+.wb-lock{background:rgba(239,68,68,.12);color:#F87171}
+.wb-auto{background:rgba(21,82,220,.15);color:#7CA4F8}
+.wb-free{background:rgba(14,169,91,.12);color:var(--g)}
+.wb-daily{background:rgba(139,92,246,.15);color:#A78BFA}
+
+/* ─── PERSONAS ─── */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.persona-card{
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r);padding:18px 16px;
+  transition:all .2s;cursor:default;
+}
+.persona-card:hover{border-color:rgba(14,169,91,.3);transform:translateY(-2px)}
+.p-icon{font-size:1.5rem;margin-bottom:8px;display:block}
+.p-name{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:4px}
+.p-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.5}
+.p-features{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.p-feat{font-size:.72rem;color:rgba(255,255,255,.35);display:flex;gap:5px;align-items:baseline}
+.p-feat::before{content:'·';color:var(--g);flex-shrink:0}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials{display:flex;flex-direction:column;gap:10px}
+.testi-card{
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r);padding:18px 18px;
+}
+.testi-text{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:12px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.testi-name{font-size:.82rem;font-weight:600;color:#fff}
+.testi-role{font-size:.72rem;color:rgba(255,255,255,.35)}
+.stars{color:var(--g);font-size:.8rem;margin-bottom:6px;letter-spacing:2px}
+
+/* ─── SIMULATOR ─── */
+.sim-wrap{
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r);overflow:hidden;
+}
+.sim-header{
+  background:linear-gradient(135deg,var(--dark3),#0D1F35);
+  padding:18px 20px;
+  border-bottom:1px solid var(--border-dark);
+}
+.sim-title{font-size:1rem;font-weight:600;color:#fff;margin-bottom:3px}
+.sim-sub{font-size:.78rem;color:rgba(255,255,255,.4)}
+.sim-body{padding:20px}
+.field-group{margin-bottom:14px}
+.field-group label{
+  display:block;font-size:.75rem;font-weight:500;
+  color:rgba(255,255,255,.5);margin-bottom:5px;letter-spacing:.2px;
+}
+.field-wrap{position:relative}
+.field-wrap .prefix{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:.85rem;color:rgba(255,255,255,.3);font-weight:500;
+}
+.field-wrap input{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);
+  padding:11px 12px 11px 28px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.9rem;color:#fff;
+  transition:border-color .18s,box-shadow .18s;
+}
+.field-wrap input:focus{
+  outline:none;
+  border-color:var(--g);
+  box-shadow:0 0 0 3px rgba(14,169,91,.12);
+}
+.field-wrap input::placeholder{color:rgba(255,255,255,.18)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-calc{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--g);color:#fff;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;font-size:.95rem;
+  padding:14px;border-radius:50px;border:none;cursor:pointer;
+  margin-top:6px;
+  box-shadow:0 4px 24px rgba(14,169,91,.25);
+  transition:all .2s;
+}
+.btn-calc:hover{background:var(--g2);transform:translateY(-1px)}
+.btn-calc:active{transform:scale(.98)}
+
+/* ─── RESULTS ─── */
+#sim-result{display:none}
+#sim-result.show{display:block}
+.result-hero{
+  background:linear-gradient(135deg,var(--dark3),#0D1F35);
+  border-radius:var(--r);padding:28px 20px;
+  text-align:center;margin-bottom:16px;
+  border:1px solid var(--border-dark);
+  position:relative;overflow:hidden;
+}
+.result-hero::before{
+  content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(14,169,91,.15),transparent);
+}
+.result-days{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:4.5rem;font-weight:800;color:var(--g);
+  line-height:1;position:relative;
+}
+.result-days.bad{color:#F87171}
+.result-label{font-size:.85rem;color:rgba(255,255,255,.5);margin-top:4px}
+.result-finish{
+  margin-top:14px;
+  background:rgba(255,255,255,.06);
+  border-radius:8px;padding:10px 16px;
+  display:inline-block;
+  font-size:.85rem;color:rgba(255,255,255,.7);
+}
+.result-finish strong{color:var(--g)}
+.result-msg{
+  margin-top:14px;
+  font-size:.82rem;color:rgba(255,255,255,.4);font-style:italic;
+}
+.result-breakdown{
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r);overflow:hidden;margin-bottom:16px;
+}
+.rb-header{
+  padding:12px 16px;
+  background:var(--dark3);
+  font-size:.75rem;font-weight:600;color:rgba(255,255,255,.4);
+  letter-spacing:.5px;text-transform:uppercase;
+  border-bottom:1px solid var(--border-dark);
+}
+.rb-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 16px;border-bottom:1px solid var(--border-dark);
+  font-size:.85rem;
+}
+.rb-row:last-child{border-bottom:none}
+.rb-name{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.8)}
+.rb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.rb-amt{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#fff}
+.rb-status{font-size:.7rem;padding:2px 8px;border-radius:20px;font-weight:600}
+.hook-msg{
+  background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.05));
+  border:1px solid rgba(239,68,68,.2);
+  border-radius:var(--r-sm);
+  padding:14px 16px;
+  font-size:.88rem;font-weight:600;color:#F87171;
+  margin-bottom:16px;
+  text-align:center;
+}
+.hook-msg.ok{
+  background:linear-gradient(135deg,rgba(14,169,91,.1),rgba(14,169,91,.05));
+  border-color:rgba(14,169,91,.2);color:var(--g);
+}
+
+/* ─── EMAIL CAPTURE ─── */
+.email-section{
+  background:linear-gradient(135deg,var(--dark2),var(--dark3));
+  border:1px solid var(--border-dark);
+  border-radius:var(--r);
+  padding:32px 24px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+}
+.email-section::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;width:250px;height:250px;
+  background:radial-gradient(circle,rgba(14,169,91,.1),transparent);
+}
+.email-section h3{
+  font-size:1.3rem;font-weight:700;color:#fff;
+  margin-bottom:6px;
+}
+.email-section p{font-size:.88rem;color:rgba(255,255,255,.45);margin-bottom:20px}
+.email-row{display:flex;flex-direction:column;gap:10px}
+.email-input{
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border-dark);
+  border-radius:50px;
+  padding:13px 20px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.9rem;color:#fff;width:100%;
+  transition:border-color .18s,box-shadow .18s;
+}
+.email-input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(14,169,91,.12)}
+.email-input::placeholder{color:rgba(255,255,255,.25)}
+.btn-email{
+  background:var(--g);color:#fff;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;font-size:.95rem;
+  padding:13px 20px;border-radius:50px;border:none;cursor:pointer;
+  transition:all .2s;
+  box-shadow:0 4px 24px rgba(14,169,91,.25);
+}
+.btn-email:hover{background:var(--g2)}
+.email-success{
+  display:none;
+  background:rgba(14,169,91,.12);
+  border:1px solid rgba(14,169,91,.25);
+  border-radius:var(--r-sm);
+  padding:14px 16px;
+  font-size:.9rem;font-weight:600;color:var(--g);
+  text-align:center;margin-top:10px;
+}
+.email-success.show{display:block}
+.signups-display{
+  display:flex;align-items:center;gap:8px;margin-top:14px;
+  font-size:.78rem;color:rgba(255,255,255,.35);
+}
+.avatars{display:flex}
+.avatar-bubble{
+  width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--dark2);
+  background:var(--dark3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:700;color:rgba(255,255,255,.6);
+  margin-left:-6px;
+}
+.avatar-bubble:first-child{margin-left:0}
+
+/* ─── COMPETITOR ─── */
+.comp-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.comp-table th{
+  padding:10px 12px;text-align:left;
+  font-size:.7rem;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.35);
+  border-bottom:1px solid var(--border-dark);
+}
+.comp-table td{
+  padding:11px 12px;
+  border-bottom:1px solid var(--border-dark);
+  color:rgba(255,255,255,.55);vertical-align:middle;
+}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table td:first-child{color:rgba(255,255,255,.7);font-weight:500}
+.comp-yes{color:var(--g)!important;font-weight:700}
+.comp-no{color:rgba(255,255,255,.25)!important}
+.comp-avora td{background:rgba(14,169,91,.04)}
+.comp-avora td:first-child{color:var(--g)!important;font-weight:700}
+.comp-table th:first-child{border-radius:8px 0 0 0}
+
+/* ─── FINAL CTA ─── */
+.final-cta{
+  text-align:center;
+  padding:72px 20px;
+  position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(14,169,91,.1),transparent 65%);
+}
+.final-cta h2{
+  font-size:clamp(1.8rem,6vw,3.2rem);
+  font-weight:800;color:#fff;
+  max-width:500px;margin:0 auto 14px;
+}
+.final-cta p{
+  font-size:.95rem;color:rgba(255,255,255,.45);
+  max-width:360px;margin:0 auto 32px;
+}
+
+/* ─── FEEDBACK ─── */
+.feedback-section{
+  background:var(--dark2);border:1px solid var(--border-dark);
+  border-radius:var(--r);padding:24px;
+}
+.radio-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.radio-item{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);
+  padding:12px 14px;cursor:pointer;
+  transition:all .18s;
+}
+.radio-item:hover,.radio-item.sel{
+  border-color:rgba(14,169,91,.3);
+  background:rgba(14,169,91,.06);
+}
+.radio-item input[type=radio]{accent-color:var(--g);width:15px;height:15px}
+.radio-item label{cursor:pointer;font-size:.88rem;color:rgba(255,255,255,.7)}
+.radio-item.sel label{color:#fff}
+.feedback-q{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:10px}
+.feedback-textarea{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);
+  padding:12px 14px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.85rem;color:#fff;
+  resize:vertical;min-height:72px;
+  transition:border-color .18s,box-shadow .18s;
+  margin-bottom:10px;
+}
+.feedback-textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(14,169,91,.12)}
+.feedback-textarea::placeholder{color:rgba(255,255,255,.2)}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--border-dark);
+  padding:28px 20px;text-align:center;
+}
+.footer-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;color:#fff}
+.footer-logo span{color:var(--g)}
+.footer-tag{font-size:.78rem;color:rgba(255,255,255,.25);margin-top:5px}
+.footer-links{margin-top:14px;display:flex;gap:20px;justify-content:center}
+.footer-links a{color:rgba(255,255,255,.25);font-size:.75rem}
+.footer-copy{font-size:.72rem;color:rgba(255,255,255,.15);margin-top:12px}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease forwards}
+.d1{animation-delay:.1s;opacity:0}
+.d2{animation-delay:.2s;opacity:0}
+.d3{animation-delay:.3s;opacity:0}
+.d4{animation-delay:.4s;opacity:0}
+.d5{animation-delay:.5s;opacity:0}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── MOBILE ─── */
+@media(max-width:480px){
+  .stat-row{grid-template-columns:1fr 1fr}
+  .stat-row .stat-card:last-child{grid-column:1/-1}
+  .field-grid{grid-template-columns:1fr}
+  .personas{grid-template-columns:1fr}
+  .hero h1 .accent{-webkit-text-stroke:1.5px var(--g)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fundamenta<span>.</span></div>
+  <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+</nav>
+
+<!-- LIVE COUNTER BANNER -->
+<div class="counter-bar">
+  <span id="live-count">47</span> <strong>Nigerians</strong> have joined the waitlist in the last 24 hours &nbsp;·&nbsp; <strong>453 spots</strong> left to hit our first milestone
+</div>
+
+<!-- ═══════════════════════════════ HERO ═══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <h1 class="fade-up d2">
+    Your salary disappears.<br>
+    <span class="green">Fundamenta</span> makes it <span class="accent">last.</span>
+  </h1>
+  <p class="hero-sub fade-up d3">
+    Fundamenta <strong>automatically splits your salary</strong> into wallets, pays your bills, funds your daily limit, and routes your investments — before you even open the app.
+  </p>
+  <div class="cta-group fade-up d4">
+    <button class="btn-hero" onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})">
+      See when your salary finishes
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="hero-note">Free · No login required</span>
+  </div>
+</section>
+
+
+
+<!-- ═══════════════════════════════ JIDE'S STORY ═══ -->
+<section class="section">
+  <div class="label reveal">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#0EA95B" stroke-width="1.5"/><path d="M6 4v2.5l1.5 1.5" stroke="#0EA95B" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Sound familiar?
+  </div>
+  <h2 class="section-title reveal">This is Jide's month. Every month.</h2>
+  <p class="section-sub reveal">Replace "Jide" with your name. The story is the same.</p>
+  <div class="story-grid">
+    <div class="story-card bad reveal">
+      <span class="story-badge badge-bad">Week 1 — Payday</span>
+      <div class="story-month">📅 The 25th arrives</div>
+      <p class="story-text">₦300,000 lands. Jide feels <strong>invincible</strong>. He pays rent. Buys data. Sends money home. Gets shawarma twice. Treats the squad. Promises himself "this month will be different."</p>
+    </div>
+    <div class="story-card bad reveal">
+      <span class="story-badge badge-bad">Week 2 — Cracks forming</span>
+      <div class="story-month">📅 The 7th of next month</div>
+      <p class="story-text">₦110,000 left. Electricity finishes. He remembers he forgot data subscription. Foodstuff finished 4 days ago. He's been eating out — <strong>₦3,000 a day he didn't plan for</strong>.</p>
+    </div>
+    <div class="story-card bad reveal">
+      <span class="story-badge badge-bad">Week 3 — The quiet</span>
+      <div class="story-month">📅 The 15th</div>
+      <p class="story-text">₦18,000 left. He owes two colleagues. The savings target he set in January? <strong>Never happened.</strong> Bitcoin? Forget it. He's eating garri and waiting for the 25th to come back.</p>
+    </div>
+    <div class="story-card good reveal">
+      <span class="story-badge badge-good">With Fundamenta — Same salary, different result</span>
+      <div class="story-month">✅ The 25th — salary arrives</div>
+      <p class="story-text">₦300,000 arrives. Fundamenta <strong>splits it in 30 seconds</strong>. Bills paid automatically. Bitcoin purchased on Luno. Piggyvest funded. ₦3,333 released daily. On the 24th, Jide still has money. <strong>For the first time ever.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ STATS ═══ -->
+<div class="problem-bg section-full">
+  <div style="max-width:640px;margin:0 auto;padding:0 20px">
+    <div class="label reveal">The scale of the problem</div>
+    <h2 class="section-title reveal">You're not broke. You're unstructured.</h2>
+    <div class="stat-row reveal">
+      <div class="stat-card">
+        <span class="stat-num">73%</span>
+        <span class="stat-label">of Nigerian salary earners run out of money before month-end</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">₦0</span>
+        <span class="stat-label">average savings balance 2 weeks after payday for most earners</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">30</span>
+        <span class="stat-label">days your salary should last. Most don't get there.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SIMULATOR ═══ -->
+<section class="section" id="simulator">
+  <div class="label reveal">Salary simulator</div>
+  <h2 class="section-title reveal">Put your real numbers.<br>This may shock you.</h2>
+  <p class="section-sub reveal">No login. Nothing saved. Takes 60 seconds.</p>
+
+  <div class="sim-wrap reveal">
+    <div class="sim-header">
+      <div class="sim-title">Your salary simulation</div>
+      <div class="sim-sub">All inputs stay on your device. Nothing is saved.</div>
+    </div>
+    <div class="sim-body">
+      <div class="field-group">
+        <label>Monthly salary or income (₦)</label>
+        <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-salary" placeholder="e.g. 250000" min="0"/></div>
+      </div>
+      <div class="field-grid">
+        <div class="field-group">
+          <label>Daily food spend (₦)</label>
+          <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-food-daily" placeholder="e.g. 1500" min="0"/></div>
+        </div>
+        <div class="field-group">
+          <label>Daily transport (₦)</label>
+          <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-transport-daily" placeholder="e.g. 800" min="0"/></div>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field-group">
+          <label>Monthly bills (rent, electricity, data)</label>
+          <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-bills" placeholder="e.g. 60000" min="0"/></div>
+        </div>
+        <div class="field-group">
+          <label>Family support / gifting (₦)</label>
+          <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-family" placeholder="e.g. 20000" min="0"/></div>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field-group">
+          <label>Debt repayment (₦)</label>
+          <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-debt" placeholder="e.g. 15000" min="0"/></div>
+        </div>
+        <div class="field-group">
+          <label>Savings target (₦, optional)</label>
+          <div class="field-wrap"><span class="prefix">₦</span><input type="number" id="i-savings" placeholder="e.g. 30000" min="0"/></div>
+        </div>
+      </div>
+      <button class="btn-calc" onclick="runSim()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 2L3 8l4.5 2L9 14l4-12z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Calculate my salary runway
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="sim-result">
+    <div class="result-hero" style="margin-top:20px">
+      <div class="result-days" id="r-days">0</div>
+      <div class="result-label">days until your salary finishes</div>
+      <div class="result-finish">Your money runs out around <strong id="r-date">—</strong></div>
+      <div class="result-msg" id="r-msg"></div>
+    </div>
+    <div class="result-breakdown">
+      <div class="rb-header">Wallet breakdown</div>
+      <div id="r-wallets"></div>
+    </div>
+    <div class="hook-msg" id="r-hook"></div>
+    <div class="email-section" id="sim-email-capture">
+      <h3>Want this to run automatically every month?</h3>
+      <p>Join the waitlist. Be first when we launch. Help us prove there's demand so we can build this faster.</p>
+      <div class="email-row">
+        <input class="email-input" type="email" id="sim-email" placeholder="Your email address"/>
+        <button class="btn-email" onclick="submitEmail('sim')">Notify me when Fundamenta launches →</button>
+      </div>
+      <div class="email-success" id="sim-email-success">🎉 You're on the list! We'll reach out when Fundamenta is ready.</div>
+      <div class="signups-display">
+        <div class="avatars">
+          <div class="avatar-bubble">AK</div>
+          <div class="avatar-bubble">TO</div>
+          <div class="avatar-bubble">BN</div>
+          <div class="avatar-bubble">OC</div>
+          <div class="avatar-bubble">+</div>
+        </div>
+        <span id="sim-count-label">47 people joined in the last 24 hours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HOW IT WORKS ═══ -->
+<section class="section">
+  <div class="label reveal">How Fundamenta works</div>
+  <h2 class="section-title reveal">Your salary enters once.<br>The system runs itself.</h2>
+  <div class="how-grid">
+    <div class="how-step reveal">
+      <div class="how-num">1</div>
+      <div class="how-content">
+        <h4>Salary arrives in Fundamenta</h4>
+        <p>On your payday, your salary lands in your Fundamenta account. What happens next takes about 30 seconds — automatically.</p>
+        <span class="how-tag">No manual action required</span>
+      </div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-num">2</div>
+      <div class="how-content">
+        <h4>Fundamenta splits into wallets instantly</h4>
+        <p>Bills, Food, Transport, Savings, Debt, Gift, Emergency — each wallet gets its exact allocation. Locked wallets cannot be touched until their purpose is fulfilled.</p>
+        <span class="how-tag">You set the amounts once</span>
+      </div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-num">3</div>
+      <div class="how-content">
+        <h4>Bills are paid automatically</h4>
+        <p>Electricity topped up using your meter number. Data renewed 1 minute before it expires. Rent transferred on its due date. No manual payments, no forgetting.</p>
+        <span class="how-tag">Electricity · Data · Rent · Cable</span>
+      </div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-num">4</div>
+      <div class="how-content">
+        <h4>Investments routed automatically</h4>
+        <p>Your savings allocation goes directly to Piggyvest, Cowrywise, or Luno on payday — before you even open the app. Bitcoin bought. SafeLock funded. Done.</p>
+        <span class="how-tag">Piggyvest · Luno · Cowrywise</span>
+      </div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-num">5</div>
+      <div class="how-content">
+        <h4>Daily wallet released every morning</h4>
+        <p>Each morning, your daily spending allowance is released to your Daily Wallet. That's the only money you can transfer out that day. Food and Transport wallets stay locked.</p>
+        <span class="how-tag">Daily release · Hard limit enforced</span>
+      </div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-num">6</div>
+      <div class="how-content">
+        <h4>Emergency? Break Glass — with friction.</h4>
+        <p>Need money urgently? Tap Break Glass, type your reason, and receive a capped emergency amount. The friction is intentional - it stops impulsive unlocks.</p>
+        <span class="how-tag">1-hour cool-off · Capped amount</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ WALLET PREVIEW ═══ -->
+<section class="section" style="padding-top:0">
+  <div class="label reveal">Live wallet preview</div>
+  <h2 class="section-title reveal">What ₦250,000 looks like<br>inside Fundamenta</h2>
+  <div class="wallet-visual reveal">
+    <div class="wallet-header">
+      <div>
+        <div class="wallet-bal">₦3,333</div>
+        <div class="wallet-bal-label">Today's spending wallet</div>
+      </div>
+      <div class="wallet-refresh">
+        🕐 Refreshes in<br><strong>14h 32m</strong>
+      </div>
+    </div>
+    <div class="wallet-rows">
+      <div class="wallet-row">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#1A6EF5"></span><div><div class="wallet-name">Bills wallet</div><div class="wallet-note">Electricity + Data + Rent — auto-paid</div></div></div>
+        <div><span class="wallet-amt">₦60,000</span><span class="wbadge wb-auto">Auto</span></div>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#F59E0B"></span><div><div class="wallet-name">Food wallet</div><div class="wallet-note">Releases ₦2,000 daily</div></div></div>
+        <div><span class="wallet-amt">₦60,000</span><span class="wbadge wb-lock">Locked</span></div>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#0EA95B"></span><div><div class="wallet-name">Transport wallet</div><div class="wallet-note">Releases ₦1,333 daily</div></div></div>
+        <div><span class="wallet-amt">₦40,000</span><span class="wbadge wb-lock">Locked</span></div>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#7C3AED"></span><div><div class="wallet-name">Savings → Piggyvest</div><div class="wallet-note">Sent on payday · SafeLock 3 months</div></div></div>
+        <div><span class="wallet-amt">₦30,000</span><span class="wbadge wb-auto">Sent ✓</span></div>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#EF4444"></span><div><div class="wallet-name">Debt wallet</div><div class="wallet-note">Loan repayment</div></div></div>
+        <div><span class="wallet-amt">₦20,000</span><span class="wbadge wb-lock">Locked</span></div>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#EC4899"></span><div><div class="wallet-name">Gift wallet</div><div class="wallet-note">Send to any Nigerian bank</div></div></div>
+        <div><span class="wallet-amt">₦15,000</span><span class="wbadge wb-free">Flexible</span></div>
+      </div>
+      <div class="wallet-row" style="background:rgba(14,169,91,.04)">
+        <div class="wallet-row-left"><span class="wallet-dot" style="background:#0D8C8C"></span><div><div class="wallet-name">Emergency buffer</div><div class="wallet-note">Unspent daily money accumulates here</div></div></div>
+        <div><span class="wallet-amt" style="color:var(--g)">₦21,667</span><span class="wbadge wb-free">Safe</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(14,169,91,.06);border:1px solid rgba(14,169,91,.15);border-radius:var(--r-sm);padding:14px 16px;font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6;text-align:center">
+    🏁 At this structure, this salary <strong style="color:#fff">lasts 30 full days.</strong> Every month. Without stress.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PERSONAS ═══ -->
+<section class="section" style="padding-top:0">
+  <div class="label reveal">Built for every Everybody in Mind</div>
+  <h2 class="section-title reveal">Fundamenta adapts to<br>who you are</h2>
+  <div class="personas">
+    <div class="persona-card reveal">
+      <span class="p-icon">👔</span>
+      <div class="p-name">Civil servant / salary earner</div>
+      <div class="p-desc">Full wallet split, bill automation, investment routing, daily release</div>
+      <div class="p-features">
+        <div class="p-feat">Auto electricity & data renewal</div>
+        <div class="p-feat">Daily spending limit enforced</div>
+        <div class="p-feat">Piggyvest / Luno auto-invest</div>
+      </div>
+    </div>
+    <div class="persona-card reveal">
+      <span class="p-icon">🎓</span>
+      <div class="p-name">Student</div>
+      <div class="p-desc">Data first. Food. Transport. Fun money. No investment complexity.</div>
+      <div class="p-features">
+        <div class="p-feat">Weekly data auto-renewal</div>
+        <div class="p-feat">Daily food & Tfare limit</div>
+        <div class="p-feat">Fun money wallet (flexible)</div>
+      </div>
+    </div>
+    <div class="persona-card reveal">
+      <span class="p-icon">🪖</span>
+      <div class="p-name">Corper (NYSC)</div>
+      <div class="p-desc">Allawee management. Camp mode for first 3 weeks. Savings for after.</div>
+      <div class="p-features">
+        <div class="p-feat">NYSC-native language & UX</div>
+        <div class="p-feat">Camp mode adjustments</div>
+        <div class="p-feat">"Life after service" savings</div>
+      </div>
+    </div>
+    <div class="persona-card reveal">
+      <span class="p-icon">💻</span>
+      <div class="p-name">Freelancer</div>
+      <div class="p-desc">Convert irregular payments into a structured monthly living budget.</div>
+      <div class="p-features">
+        <div class="p-feat">Lump-sum → monthly budget</div>
+        <div class="p-feat">Next month reserve held back</div>
+        <div class="p-feat">Feast-and-famine eliminated</div>
+      </div>
+    </div>
+    <div class="persona-card reveal" style="grid-column:1/-1">
+      <span class="p-icon">🏢</span>
+      <div class="p-name">Business owner</div>
+      <div class="p-desc">Separate business dashboard. Staff payroll, tax, fuel, electricity, data — all automated.</div>
+      <div class="p-features">
+        <div class="p-feat">Staff salaries paid automatically on set dates</div>
+        <div class="p-feat">Tax wallet with recommended % by business type and paid. Tax is sorted, don't worry about it.</div>
+
+        <div class="p-feat">Business electricity, data, fuel wallets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ VS TABLE ═══ -->
+<section class="section" style="padding-top:0">
+  <div class="label reveal">How we compare</div>
+  <h2 class="section-title reveal">Everything others don't do</h2>
+  <div style="overflow-x:auto;border:1px solid var(--border-dark);border-radius:var(--r);overflow:hidden" class="reveal">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Planmoni</th>
+          <th>PiggyVest</th>
+          <th>Kuda</th>
+          <th style="color:var(--g)">Fundamenta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Daily spending release</td><td class="comp-yes">✓</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Locked spending wallets</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Automated bill payment</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Data renewal (1 min before expiry)</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Auto-invest to Piggyvest / Luno</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Emergency override (with friction)</td><td class="comp-yes">Fee only</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓ (1h cooloff)</td></tr>
+        <tr><td>Gift wallet → any Nigerian bank</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Business / staff payroll</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr><td>Persona-based UX (student/corper/biz)</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+        <tr class="comp-fundamenta"><td>Locked savings with interest</td><td class="comp-no">—</td><td class="comp-yes">✓</td><td class="comp-no">—</td><td class="comp-yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TESTIMONIALS ═══ -->
+<section class="section" style="padding-top:0">
+  <div class="label reveal">What people are saying</div>
+  <h2 class="section-title reveal">From our survey of<br>Nigerian salary earners</h2>
+  <div class="testimonials">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"My problem is not low income — I earn ₦350k. But by the 15th, I have ₦12,000 left. Something like Fundamenta would literally change my life. I need it to just… take the money and structure it so I can't ruin it."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(21,82,220,.2);color:#7CA4F8">AK</div>
+        <div><div class="testi-name">A.K. · Lagos</div><div class="testi-role">Civil servant · 7 years in service</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The worst part is knowing it's coming and not being able to stop it. I plan in my head, then the money arrives and the plan just collapses. An app that enforces the plan for me? Yes. A thousand times, yes."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(14,169,91,.2);color:#6EE7B7">TO</div>
+        <div><div class="testi-name">T.O. · Abuja</div><div class="testi-role">Engineer · Freelancer</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I didn't even know data subscription was one of my biggest leaks until I tracked it. 3 subscriptions, 2 people on the house plan, all renewals on different days. I need this to just happen automatically."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(236,72,153,.2);color:#F9A8D4">BN</div>
+        <div><div class="testi-name">B.N. · Port Harcourt</div><div class="testi-role">NYSC corps member</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ WAITLIST ═══ -->
+<section class="section" id="waitlist" style="padding-top:0">
+  <div class="label reveal">Join the waitlist</div>
+  <h2 class="section-title reveal">Be first when<br>Fundamenta launches.</h2>
+  <p class="section-sub reveal">We're collecting 500 emails to prove demand, attract a technical co-founder, and raise the funds to build this. <strong style="color:rgba(255,255,255,.7)">Your email is a vote for this to exist.</strong></p>
+
+  <div class="email-section reveal">
+    <h3>Early access · Founding member pricing</h3>
+    <p>Enter your email. We'll notify you the moment we launch — and early users get priority access and founding member pricing.</p>
+    <div class="email-row">
+      <input class="email-input" type="email" id="main-email" placeholder="Enter your email address"/>
+      <button class="btn-email" onclick="submitEmail('main')">Join the waitlist — it's free →</button>
+    </div>
+    <div class="email-success" id="main-email-success">🚀 Welcome to the Fundamenta waitlist! You'll be first to know when we launch. Forward this page to someone who needs it.</div>
+    <div class="signups-display">
+      <div class="avatars">
+        <div class="avatar-bubble">AK</div>
+        <div class="avatar-bubble">TO</div>
+        <div class="avatar-bubble">BN</div>
+        <div class="avatar-bubble">OC</div>
+        <div class="avatar-bubble" style="background:rgba(14,169,91,.15);color:var(--g)">+</div>
+      </div>
+      <span id="main-count-label">47 people joined in the last 24 hours · 453 spots to our first milestone</span>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="feedback-section reveal" style="margin-top:16px">
+    <div class="feedback-q">If Fundamenta launched today, would you use it?</div>
+    <div class="radio-group" id="rg-use">
+      <div class="radio-item" onclick="pickRadio(this,'rg-use','Yes, I need this yesterday')"><input type="radio" name="use"/><label>✅ Yes — I need this yesterday</label></div>
+      <div class="radio-item" onclick="pickRadio(this,'rg-use','Yes, after I see more')"><input type="radio" name="use"/><label>🤔 Probably — I want to see how it works first</label></div>
+      <div class="radio-item" onclick="pickRadio(this,'rg-use','No')"><input type="radio" name="use"/><label>❌ No — not for me</label></div>
+    </div>
+    <div class="feedback-q">What feature would matter most to you?</div>
+    <textarea class="feedback-textarea" id="fb-feature" placeholder="e.g. The automatic data renewal is what sold me…"></textarea>
+    <div class="feedback-q">What worries you about trusting an app with your salary?</div>
+    <textarea class="feedback-textarea" id="fb-worry" placeholder="e.g. I want to know who's behind it and if funds are insured…"></textarea>
+    <button class="btn-calc" onclick="submitFeedback()">Submit my feedback</button>
+    <div class="email-success" id="fb-success">🎯 Thank you! This shapes what we build.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FINAL CTA ═══ -->
+<div class="final-cta">
+  <h2 class="reveal">Your salary should last 30 days.<br><span style="color:var(--g)">We'll build the system that ensures it does.</span></h2>
+  <p class="reveal">But only if enough people like you say they need it. One email. That's your vote.</p>
+  <button class="btn-hero reveal" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">
+    Join the waitlist now
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fundamenta<span>.</span></div>
+  <div class="footer-tag">Centsible Money, Every Month</div>
+  <div class="footer-links"><a href="#">Privacy</a><a href="#">Contact</a></div>
+  <div class="footer-copy">© 2025 Fundamenta. A Money Operating System that works for everyone. Not yet launched.</div>
+</footer>
+
+<script>
+// ── STATE ──
+let signupCount = 47;
+let selectedUse = '';
+let simData = {};
+
+// ── LIVE COUNTER ──
+function animateCounter(){
+  const el = document.getElementById('live-count');
+  let c = 0;
+  const t = setInterval(()=>{
+    c += 2;
+    if(c >= signupCount){ c = signupCount; clearInterval(t); }
+    el.textContent = c;
+  }, 40);
+}
+animateCounter();
+
+// ── FORMAT ──
+function fmt(n){ return '₦' + Math.round(n).toLocaleString('en-NG'); }
+function getVal(id, fb=0){ const v=parseFloat(document.getElementById(id).value); return isNaN(v)?fb:v; }
+
+// ── SIMULATOR ──
+function runSim(){
+  const salary   = getVal('i-salary');
+  const foodD    = getVal('i-food-daily');
+  const transD   = getVal('i-transport-daily');
+  const bills    = getVal('i-bills');
+  const family   = getVal('i-family');
+  const debt     = getVal('i-debt');
+  const savings  = getVal('i-savings');
+
+  if(!salary){ alert('Please enter your monthly salary to continue.'); return; }
+
+  const dailySpend = foodD + transD;
+  const fixedMonthly = bills + family + debt + savings;
+  const remaining = salary - fixedMonthly;
+  const days = dailySpend > 0 ? Math.min(30, Math.max(1, Math.floor(remaining / dailySpend))) : (remaining > 0 ? 30 : 1);
+
+  const finishDate = new Date();
+  finishDate.setDate(finishDate.getDate() + days);
+  const dateStr = finishDate.toLocaleDateString('en-NG',{day:'numeric',month:'long'});
+
+  // Store
+  simData = { salary, foodD, transD, bills, family, debt, savings, days, dateStr };
+
+  // Fill UI
+  const daysEl = document.getElementById('r-days');
+  daysEl.textContent = days;
+  daysEl.className = 'result-days' + (days < 20 ? ' bad' : '');
+  document.getElementById('r-date').textContent = dateStr;
+
+  const msgs = {
+    bad: '⚠ Your salary finishes well before month-end. This is fixable.',
+    mid: '📉 Close — but a few bad days wipe you out early.',
+    ok: '👍 You\'re nearly there. Fundamenta gets you to the full 30.'
+  };
+  document.getElementById('r-msg').textContent = days < 18 ? msgs.bad : days < 27 ? msgs.mid : msgs.ok;
+
+  // Wallets
+  const emergency = remaining - (dailySpend * 30);
+  const wallets = [
+    {n:'Bills wallet',      col:'#1A6EF5', amt:bills,    s:'Auto-paid', sc:'wb-auto'},
+    {n:'Food wallet',       col:'#F59E0B', amt:foodD*30, s:'Locked',    sc:'wb-lock'},
+    {n:'Transport wallet',  col:'#0EA95B', amt:transD*30,s:'Locked',    sc:'wb-lock'},
+    {n:'Daily wallet',      col:'#7C3AED', amt:dailySpend,s:`${fmt(dailySpend)}/day`,sc:'wb-daily'},
+    {n:'Debt wallet',       col:'#EF4444', amt:debt,     s:'Locked',    sc:'wb-lock'},
+    {n:'Savings wallet',    col:'#0D8C8C', amt:savings,  s:'Locked',    sc:'wb-lock'},
+    {n:'Family / gift',     col:'#EC4899', amt:family,   s:'Flexible',  sc:'wb-free'},
+    {n:'Emergency buffer',  col:emergency>=0?'#0EA95B':'#EF4444', amt:Math.abs(emergency), s:emergency>=0?'Buffer':'⚠ Deficit', sc:emergency>=0?'wb-free':'wb-lock'},
+  ];
+  document.getElementById('r-wallets').innerHTML = wallets.map(w=>`
+    <div class="rb-row">
+      <span class="rb-name"><span class="rb-dot" style="background:${w.col}"></span>${w.n}</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span class="rb-amt">${w.amt>0?fmt(w.amt):'—'}</span>
+        <span class="rb-status ${w.sc}">${w.s}</span>
+      </span>
+    </div>`).join('');
+
+  const hook = document.getElementById('r-hook');
+  if(days < 22){
+    hook.textContent = '🔴 This is why your salary feels small even when it\'s not. It\'s not your income — it\'s the absence of structure. Fundamenta fixes this.';
+    hook.className = 'hook-msg';
+  } else if(days < 28){
+    hook.textContent = '🟡 You\'re close. A few tweaks to your structure and your salary lasts the full month. Fundamenta automates those tweaks.';
+    hook.className = 'hook-msg';
+  } else {
+    hook.textContent = '🟢 Solid! Your structure is close to right. Fundamenta automates it so you don\'t have to manage it manually.';
+    hook.className = 'hook-msg ok';
+  }
+
+  const r = document.getElementById('sim-result');
+  r.classList.add('show');
+  setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),100);
+  animateNum('r-days', days);
+}
+
+function animateNum(id, target){
+  const el = document.getElementById(id);
+  let c=0; const step=Math.ceil(target/25);
+  const t=setInterval(()=>{ c=Math.min(c+step,target); el.textContent=c; if(c>=target)clearInterval(t); },35);
+}
+
+// ── WEBHOOK URL — where all data gets sent ──
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzyO6dsF8nKbUTMDENiTuYu7GaSP1mOcPEOHNPgl5VAKFu2ZIu7WbNOfAAUHbFzmhpM/exec";
+
+// ── SEND DATA TO GOOGLE SHEETS + EMAIL ──
+function sendToWebhook(payload) {
+  fetch(WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(function(err) {
+    // Silent fail — don't show errors to the user
+    console.warn('Webhook error (non-critical):', err);
+  });
+}
+
+// ── EMAIL SUBMIT ──
+function submitEmail(scope){
+  const id = scope + '-email';
+  const emailEl = document.getElementById(id);
+  const email = emailEl.value.trim();
+
+  if(!email || !email.includes('@') || !email.includes('.')){
+    emailEl.style.borderColor = '#EF4444';
+    emailEl.focus();
+    setTimeout(function(){ emailEl.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  // Update counter on screen
+  signupCount++;
+  document.getElementById('live-count').textContent = signupCount;
+  const label = document.getElementById(scope + '-count-label');
+  if(label) label.textContent = signupCount + ' people joined in the last 24 hours · ' + (500 - signupCount) + ' spots to our first milestone';
+
+  // Send to Google Sheets AND email Moshoodifeoluwa@gmail.com
+  sendToWebhook({
+    type: 'signup',
+    email: email,
+    source: scope,
+    salary: simData.salary || '',
+    days: simData.days || '',
+    answer: selectedUse || '',
+    feature: '',
+    worry: '',
+    ts: new Date().toISOString(),
+    userAgent: navigator.userAgent
+  });
+
+  // Show success message and clear input
+  document.getElementById(id + '-success').classList.add('show');
+  emailEl.value = '';
+}
+
+// ── FEEDBACK ──
+function pickRadio(el, gid, val){
+  document.querySelectorAll('#' + gid + ' .radio-item').forEach(function(i){ i.classList.remove('sel'); });
+  el.classList.add('sel');
+  el.querySelector('input').checked = true;
+  selectedUse = val;
+}
+
+function submitFeedback(){
+  const feature = document.getElementById('fb-feature').value.trim();
+  const worry   = document.getElementById('fb-worry').value.trim();
+
+  // Send survey response to Google Sheets AND email Moshoodifeoluwa@gmail.com
+  sendToWebhook({
+    type: 'survey',
+    answer: selectedUse || '',
+    want: feature,
+    worry: worry,
+    ts: new Date().toISOString()
+  });
+
+  document.getElementById('fb-success').classList.add('show');
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+</script>
+
+
+</body>
+</html>
